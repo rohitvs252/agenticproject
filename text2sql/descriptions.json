@@ -1,0 +1,37 @@
+{
+  "tables": {
+    "departments": "Academic departments. One row per department.",
+    "instructors": "Faculty members. Each belongs to one department.",
+    "students": "One row per student, with their official department and faculty advisor.",
+    "courses": "Course catalog. A course is a subject; it is taught through sections.",
+    "prerequisites": "Prerequisite pairs: prereq_id must be taken before course_id.",
+    "classrooms": "Physical rooms.",
+    "time_slots": "Meeting time patterns (days and clock times).",
+    "terms": "Academic terms (Spring or Fall). The latest term is the one in progress.",
+    "sections": "A course offered in one term, with one instructor, room and time slot. Students enroll in sections, not directly in courses.",
+    "enrollments": "One row per student per section: links students to the sections they take, with grade and status.",
+    "payments": "Tuition payments, one row per student per term.",
+    "clubs": "Student clubs. dept_id may be NULL for clubs not tied to a department.",
+    "club_memberships": "Which students belong to which clubs."
+  },
+  "columns": {
+    "students.dept_id": "Official department. Use this, joined to departments.name, to filter by major.",
+    "students.declared_major": "Free text typed in by the student; spelling and case vary (for example 'CS' or 'computer science'). Prefer dept_id.",
+    "students.enroll_year": "Year the student started.",
+    "students.advisor_id": "The student's faculty advisor (an instructor).",
+    "courses.code": "Course code: department code plus number, such as CS101.",
+    "courses.level": "100 = introductory, 200 = intermediate, 300 = advanced, 400 = seminar.",
+    "courses.credits": "Credit hours.",
+    "terms.name": "Term label such as 'Fall 2026'.",
+    "terms.season": "Spring or Fall.",
+    "sections.capacity": "Maximum seats in this section.",
+    "enrollments.grade": "Letter grade. NULL while the term is in progress; 'W' means withdrawn.",
+    "enrollments.status": "enrolled (term in progress), completed, or withdrawn.",
+    "payments.amount": "Amount in US dollars.",
+    "payments.paid_date": "NULL while the payment is pending.",
+    "payments.status": "paid or pending.",
+    "club_memberships.role": "member, officer or president.",
+    "time_slots.days": "M=Monday, T=Tuesday, W=Wednesday, R=Thursday, F=Friday (for example MWF or TR).",
+    "instructors.hire_date": "Date the instructor was hired."
+  }
+}

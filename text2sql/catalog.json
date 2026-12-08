@@ -1,0 +1,1168 @@
+{
+  "generated_at": "2026-12-07T03:22:19",
+  "tables": {
+    "classrooms": {
+      "description": "Physical rooms.",
+      "row_count": 45,
+      "primary_key": [
+        "classroom_id"
+      ],
+      "foreign_keys": [],
+      "columns": [
+        {
+          "name": "classroom_id",
+          "type": "integer",
+          "nullable": false,
+          "description": "",
+          "values": null
+        },
+        {
+          "name": "building",
+          "type": "text",
+          "nullable": false,
+          "description": "",
+          "values": [
+            "Darwin Hall",
+            "Euler Hall",
+            "Herodotus Hall",
+            "Smith Hall",
+            "Freud Hall",
+            "Newton Hall",
+            "Curie Hall",
+            "Turing Hall"
+          ]
+        },
+        {
+          "name": "room_number",
+          "type": "text",
+          "nullable": false,
+          "description": "",
+          "values": null
+        },
+        {
+          "name": "capacity",
+          "type": "integer",
+          "nullable": false,
+          "description": "",
+          "values": null
+        }
+      ],
+      "sample_rows": [
+        {
+          "classroom_id": 1,
+          "building": "Turing Hall",
+          "room_number": "108",
+          "capacity": 40
+        },
+        {
+          "classroom_id": 2,
+          "building": "Turing Hall",
+          "room_number": "208",
+          "capacity": 40
+        },
+        {
+          "classroom_id": 3,
+          "building": "Herodotus Hall",
+          "room_number": "119",
+          "capacity": 40
+        }
+      ]
+    },
+    "club_memberships": {
+      "description": "Which students belong to which clubs.",
+      "row_count": 1859,
+      "primary_key": [
+        "student_id",
+        "club_id"
+      ],
+      "foreign_keys": [
+        {
+          "columns": [
+            "student_id"
+          ],
+          "ref_table": "students",
+          "ref_columns": [
+            "student_id"
+          ]
+        },
+        {
+          "columns": [
+            "club_id"
+          ],
+          "ref_table": "clubs",
+          "ref_columns": [
+            "club_id"
+          ]
+        }
+      ],
+      "columns": [
+        {
+          "name": "student_id",
+          "type": "integer",
+          "nullable": false,
+          "description": "",
+          "values": null
+        },
+        {
+          "name": "club_id",
+          "type": "integer",
+          "nullable": false,
+          "description": "",
+          "values": null
+        },
+        {
+          "name": "joined_year",
+          "type": "integer",
+          "nullable": false,
+          "description": "",
+          "values": null
+        },
+        {
+          "name": "role",
+          "type": "text",
+          "nullable": false,
+          "description": "member, officer or president.",
+          "values": [
+            "member",
+            "officer",
+            "president"
+          ]
+        }
+      ],
+      "sample_rows": [
+        {
+          "student_id": 2,
+          "club_id": 2,
+          "joined_year": 2023,
+          "role": "member"
+        },
+        {
+          "student_id": 3,
+          "club_id": 8,
+          "joined_year": 2026,
+          "role": "president"
+        },
+        {
+          "student_id": 3,
+          "club_id": 9,
+          "joined_year": 2026,
+          "role": "member"
+        }
+      ]
+    },
+    "clubs": {
+      "description": "Student clubs. dept_id may be NULL for clubs not tied to a department.",
+      "row_count": 14,
+      "primary_key": [
+        "club_id"
+      ],
+      "foreign_keys": [
+        {
+          "columns": [
+            "dept_id"
+          ],
+          "ref_table": "departments",
+          "ref_columns": [
+            "dept_id"
+          ]
+        }
+      ],
+      "columns": [
+        {
+          "name": "club_id",
+          "type": "integer",
+          "nullable": false,
+          "description": "",
+          "values": null
+        },
+        {
+          "name": "name",
+          "type": "text",
+          "nullable": false,
+          "description": "",
+          "values": [
+            "Volunteer Corps",
+            "Robotics Club",
+            "Cricket Club",
+            "Entrepreneurship Club",
+            "Photography Club",
+            "Hiking Club",
+            "Model UN",
+            "Debate Society",
+            "Data Science Club",
+            "Chess Club",
+            "Film Society",
+            "Music Ensemble",
+            "Drama Club",
+            "Astronomy Club"
+          ]
+        },
+        {
+          "name": "dept_id",
+          "type": "integer",
+          "nullable": true,
+          "description": "",
+          "values": null
+        }
+      ],
+      "sample_rows": [
+        {
+          "club_id": 1,
+          "name": "Robotics Club",
+          "dept_id": 8
+        },
+        {
+          "club_id": 2,
+          "name": "Chess Club",
+          "dept_id": 1
+        },
+        {
+          "club_id": 3,
+          "name": "Debate Society",
+          "dept_id": 3
+        }
+      ]
+    },
+    "courses": {
+      "description": "Course catalog. A course is a subject; it is taught through sections.",
+      "row_count": 240,
+      "primary_key": [
+        "course_id"
+      ],
+      "foreign_keys": [
+        {
+          "columns": [
+            "dept_id"
+          ],
+          "ref_table": "departments",
+          "ref_columns": [
+            "dept_id"
+          ]
+        }
+      ],
+      "columns": [
+        {
+          "name": "course_id",
+          "type": "integer",
+          "nullable": false,
+          "description": "",
+          "values": null
+        },
+        {
+          "name": "code",
+          "type": "text",
+          "nullable": false,
+          "description": "Course code: department code plus number, such as CS101.",
+          "values": null
+        },
+        {
+          "name": "title",
+          "type": "text",
+          "nullable": false,
+          "description": "",
+          "values": null
+        },
+        {
+          "name": "dept_id",
+          "type": "integer",
+          "nullable": false,
+          "description": "",
+          "values": null
+        },
+        {
+          "name": "credits",
+          "type": "integer",
+          "nullable": false,
+          "description": "Credit hours.",
+          "values": null
+        },
+        {
+          "name": "level",
+          "type": "integer",
+          "nullable": false,
+          "description": "100 = introductory, 200 = intermediate, 300 = advanced, 400 = seminar.",
+          "values": null
+        }
+      ],
+      "sample_rows": [
+        {
+          "course_id": 1,
+          "code": "CS101",
+          "title": "Introduction to Programming",
+          "dept_id": 1,
+          "credits": 3,
+          "level": 100
+        },
+        {
+          "course_id": 2,
+          "code": "CS201",
+          "title": "Intermediate Programming",
+          "dept_id": 1,
+          "credits": 3,
+          "level": 200
+        },
+        {
+          "course_id": 3,
+          "code": "CS301",
+          "title": "Advanced Programming",
+          "dept_id": 1,
+          "credits": 4,
+          "level": 300
+        }
+      ]
+    },
+    "departments": {
+      "description": "Academic departments. One row per department.",
+      "row_count": 12,
+      "primary_key": [
+        "dept_id"
+      ],
+      "foreign_keys": [],
+      "columns": [
+        {
+          "name": "dept_id",
+          "type": "integer",
+          "nullable": false,
+          "description": "",
+          "values": null
+        },
+        {
+          "name": "name",
+          "type": "text",
+          "nullable": false,
+          "description": "",
+          "values": [
+            "English",
+            "Mathematics",
+            "Business Administration",
+            "Electrical Engineering",
+            "Physics",
+            "Computer Science",
+            "Chemistry",
+            "History",
+            "Economics",
+            "Psychology",
+            "Biology",
+            "Mechanical Engineering"
+          ]
+        },
+        {
+          "name": "code",
+          "type": "text",
+          "nullable": false,
+          "description": "",
+          "values": [
+            "EE",
+            "ME",
+            "MATH",
+            "BIO",
+            "PHYS",
+            "CHEM",
+            "CS",
+            "PSYC",
+            "ECON",
+            "ENGL",
+            "BUS",
+            "HIST"
+          ]
+        },
+        {
+          "name": "building",
+          "type": "text",
+          "nullable": false,
+          "description": "",
+          "values": [
+            "Austen Hall",
+            "Herodotus Hall",
+            "Tesla Hall",
+            "Smith Hall",
+            "Turing Hall",
+            "Euler Hall",
+            "Drucker Hall",
+            "Newton Hall",
+            "Watt Hall",
+            "Curie Hall",
+            "Darwin Hall",
+            "Freud Hall"
+          ]
+        },
+        {
+          "name": "budget",
+          "type": "integer",
+          "nullable": false,
+          "description": "",
+          "values": null
+        }
+      ],
+      "sample_rows": [
+        {
+          "dept_id": 1,
+          "name": "Computer Science",
+          "code": "CS",
+          "building": "Turing Hall",
+          "budget": 12000000
+        },
+        {
+          "dept_id": 2,
+          "name": "Mathematics",
+          "code": "MATH",
+          "building": "Euler Hall",
+          "budget": 3000000
+        },
+        {
+          "dept_id": 3,
+          "name": "Physics",
+          "code": "PHYS",
+          "building": "Newton Hall",
+          "budget": 2000000
+        }
+      ]
+    },
+    "enrollments": {
+      "description": "One row per student per section: links students to the sections they take, with grade and status.",
+      "row_count": 87237,
+      "primary_key": [
+        "enrollment_id"
+      ],
+      "foreign_keys": [
+        {
+          "columns": [
+            "student_id"
+          ],
+          "ref_table": "students",
+          "ref_columns": [
+            "student_id"
+          ]
+        },
+        {
+          "columns": [
+            "section_id"
+          ],
+          "ref_table": "sections",
+          "ref_columns": [
+            "section_id"
+          ]
+        }
+      ],
+      "columns": [
+        {
+          "name": "enrollment_id",
+          "type": "integer",
+          "nullable": false,
+          "description": "",
+          "values": null
+        },
+        {
+          "name": "student_id",
+          "type": "integer",
+          "nullable": false,
+          "description": "",
+          "values": null
+        },
+        {
+          "name": "section_id",
+          "type": "integer",
+          "nullable": false,
+          "description": "",
+          "values": null
+        },
+        {
+          "name": "grade",
+          "type": "text",
+          "nullable": true,
+          "description": "Letter grade. NULL while the term is in progress; 'W' means withdrawn.",
+          "values": [
+            "B",
+            "A",
+            "B+",
+            "A-",
+            "B-",
+            "C+",
+            "C",
+            "D",
+            "W",
+            "F"
+          ]
+        },
+        {
+          "name": "status",
+          "type": "text",
+          "nullable": false,
+          "description": "enrolled (term in progress), completed, or withdrawn.",
+          "values": [
+            "completed",
+            "enrolled",
+            "withdrawn"
+          ]
+        }
+      ],
+      "sample_rows": [
+        {
+          "enrollment_id": 1,
+          "student_id": 1,
+          "section_id": 524,
+          "grade": "A",
+          "status": "completed"
+        },
+        {
+          "enrollment_id": 2,
+          "student_id": 1,
+          "section_id": 525,
+          "grade": "A",
+          "status": "completed"
+        },
+        {
+          "enrollment_id": 3,
+          "student_id": 1,
+          "section_id": 559,
+          "grade": "A",
+          "status": "completed"
+        }
+      ]
+    },
+    "instructors": {
+      "description": "Faculty members. Each belongs to one department.",
+      "row_count": 300,
+      "primary_key": [
+        "instructor_id"
+      ],
+      "foreign_keys": [
+        {
+          "columns": [
+            "dept_id"
+          ],
+          "ref_table": "departments",
+          "ref_columns": [
+            "dept_id"
+          ]
+        }
+      ],
+      "columns": [
+        {
+          "name": "instructor_id",
+          "type": "integer",
+          "nullable": false,
+          "description": "",
+          "values": null
+        },
+        {
+          "name": "name",
+          "type": "text",
+          "nullable": false,
+          "description": "",
+          "values": null
+        },
+        {
+          "name": "email",
+          "type": "text",
+          "nullable": false,
+          "description": "",
+          "values": null
+        },
+        {
+          "name": "dept_id",
+          "type": "integer",
+          "nullable": false,
+          "description": "",
+          "values": null
+        },
+        {
+          "name": "hire_date",
+          "type": "date",
+          "nullable": false,
+          "description": "Date the instructor was hired.",
+          "values": null
+        }
+      ],
+      "sample_rows": [
+        {
+          "instructor_id": 1,
+          "name": "Allison Hill",
+          "email": "allison.hill1@university.edu",
+          "dept_id": 1,
+          "hire_date": "2001-10-29"
+        },
+        {
+          "instructor_id": 2,
+          "name": "Megan Mcclain",
+          "email": "megan.mcclain2@university.edu",
+          "dept_id": 2,
+          "hire_date": "1997-08-29"
+        },
+        {
+          "instructor_id": 3,
+          "name": "Allen Robinson",
+          "email": "allen.robinson3@university.edu",
+          "dept_id": 3,
+          "hire_date": "2010-06-15"
+        }
+      ]
+    },
+    "payments": {
+      "description": "Tuition payments, one row per student per term.",
+      "row_count": 18176,
+      "primary_key": [
+        "payment_id"
+      ],
+      "foreign_keys": [
+        {
+          "columns": [
+            "student_id"
+          ],
+          "ref_table": "students",
+          "ref_columns": [
+            "student_id"
+          ]
+        },
+        {
+          "columns": [
+            "term_id"
+          ],
+          "ref_table": "terms",
+          "ref_columns": [
+            "term_id"
+          ]
+        }
+      ],
+      "columns": [
+        {
+          "name": "payment_id",
+          "type": "integer",
+          "nullable": false,
+          "description": "",
+          "values": null
+        },
+        {
+          "name": "student_id",
+          "type": "integer",
+          "nullable": false,
+          "description": "",
+          "values": null
+        },
+        {
+          "name": "term_id",
+          "type": "integer",
+          "nullable": false,
+          "description": "",
+          "values": null
+        },
+        {
+          "name": "amount",
+          "type": "integer",
+          "nullable": false,
+          "description": "Amount in US dollars.",
+          "values": null
+        },
+        {
+          "name": "paid_date",
+          "type": "date",
+          "nullable": true,
+          "description": "NULL while the payment is pending.",
+          "values": null
+        },
+        {
+          "name": "method",
+          "type": "text",
+          "nullable": true,
+          "description": "",
+          "values": [
+            "bank transfer",
+            "scholarship",
+            "cash",
+            "card"
+          ]
+        },
+        {
+          "name": "status",
+          "type": "text",
+          "nullable": false,
+          "description": "paid or pending.",
+          "values": [
+            "paid",
+            "pending"
+          ]
+        }
+      ],
+      "sample_rows": [
+        {
+          "payment_id": 1,
+          "student_id": 1,
+          "term_id": 5,
+          "amount": 4300,
+          "paid_date": "2025-01-29",
+          "method": "card",
+          "status": "paid"
+        },
+        {
+          "payment_id": 2,
+          "student_id": 1,
+          "term_id": 6,
+          "amount": 5100,
+          "paid_date": "2025-09-18",
+          "method": "scholarship",
+          "status": "paid"
+        },
+        {
+          "payment_id": 3,
+          "student_id": 1,
+          "term_id": 7,
+          "amount": 5900,
+          "paid_date": "2026-01-06",
+          "method": "bank transfer",
+          "status": "paid"
+        }
+      ]
+    },
+    "prerequisites": {
+      "description": "Prerequisite pairs: prereq_id must be taken before course_id.",
+      "row_count": 180,
+      "primary_key": [
+        "course_id",
+        "prereq_id"
+      ],
+      "foreign_keys": [
+        {
+          "columns": [
+            "course_id"
+          ],
+          "ref_table": "courses",
+          "ref_columns": [
+            "course_id"
+          ]
+        },
+        {
+          "columns": [
+            "prereq_id"
+          ],
+          "ref_table": "courses",
+          "ref_columns": [
+            "course_id"
+          ]
+        }
+      ],
+      "columns": [
+        {
+          "name": "course_id",
+          "type": "integer",
+          "nullable": false,
+          "description": "",
+          "values": null
+        },
+        {
+          "name": "prereq_id",
+          "type": "integer",
+          "nullable": false,
+          "description": "",
+          "values": null
+        }
+      ],
+      "sample_rows": [
+        {
+          "course_id": 2,
+          "prereq_id": 1
+        },
+        {
+          "course_id": 3,
+          "prereq_id": 2
+        },
+        {
+          "course_id": 4,
+          "prereq_id": 3
+        }
+      ]
+    },
+    "sections": {
+      "description": "A course offered in one term, with one instructor, room and time slot. Students enroll in sections, not directly in courses.",
+      "row_count": 1027,
+      "primary_key": [
+        "section_id"
+      ],
+      "foreign_keys": [
+        {
+          "columns": [
+            "course_id"
+          ],
+          "ref_table": "courses",
+          "ref_columns": [
+            "course_id"
+          ]
+        },
+        {
+          "columns": [
+            "term_id"
+          ],
+          "ref_table": "terms",
+          "ref_columns": [
+            "term_id"
+          ]
+        },
+        {
+          "columns": [
+            "instructor_id"
+          ],
+          "ref_table": "instructors",
+          "ref_columns": [
+            "instructor_id"
+          ]
+        },
+        {
+          "columns": [
+            "classroom_id"
+          ],
+          "ref_table": "classrooms",
+          "ref_columns": [
+            "classroom_id"
+          ]
+        },
+        {
+          "columns": [
+            "time_slot_id"
+          ],
+          "ref_table": "time_slots",
+          "ref_columns": [
+            "time_slot_id"
+          ]
+        }
+      ],
+      "columns": [
+        {
+          "name": "section_id",
+          "type": "integer",
+          "nullable": false,
+          "description": "",
+          "values": null
+        },
+        {
+          "name": "course_id",
+          "type": "integer",
+          "nullable": false,
+          "description": "",
+          "values": null
+        },
+        {
+          "name": "term_id",
+          "type": "integer",
+          "nullable": false,
+          "description": "",
+          "values": null
+        },
+        {
+          "name": "instructor_id",
+          "type": "integer",
+          "nullable": false,
+          "description": "",
+          "values": null
+        },
+        {
+          "name": "classroom_id",
+          "type": "integer",
+          "nullable": false,
+          "description": "",
+          "values": null
+        },
+        {
+          "name": "time_slot_id",
+          "type": "integer",
+          "nullable": false,
+          "description": "",
+          "values": null
+        },
+        {
+          "name": "capacity",
+          "type": "integer",
+          "nullable": false,
+          "description": "Maximum seats in this section.",
+          "values": null
+        }
+      ],
+      "sample_rows": [
+        {
+          "section_id": 1,
+          "course_id": 1,
+          "term_id": 1,
+          "instructor_id": 190,
+          "classroom_id": 28,
+          "time_slot_id": 5,
+          "capacity": 100
+        },
+        {
+          "section_id": 2,
+          "course_id": 6,
+          "term_id": 1,
+          "instructor_id": 85,
+          "classroom_id": 17,
+          "time_slot_id": 2,
+          "capacity": 30
+        },
+        {
+          "section_id": 3,
+          "course_id": 7,
+          "term_id": 1,
+          "instructor_id": 187,
+          "classroom_id": 5,
+          "time_slot_id": 3,
+          "capacity": 25
+        }
+      ]
+    },
+    "students": {
+      "description": "One row per student, with their official department and faculty advisor.",
+      "row_count": 3500,
+      "primary_key": [
+        "student_id"
+      ],
+      "foreign_keys": [
+        {
+          "columns": [
+            "dept_id"
+          ],
+          "ref_table": "departments",
+          "ref_columns": [
+            "dept_id"
+          ]
+        },
+        {
+          "columns": [
+            "advisor_id"
+          ],
+          "ref_table": "instructors",
+          "ref_columns": [
+            "instructor_id"
+          ]
+        }
+      ],
+      "columns": [
+        {
+          "name": "student_id",
+          "type": "integer",
+          "nullable": false,
+          "description": "",
+          "values": null
+        },
+        {
+          "name": "name",
+          "type": "text",
+          "nullable": false,
+          "description": "",
+          "values": null
+        },
+        {
+          "name": "email",
+          "type": "text",
+          "nullable": false,
+          "description": "",
+          "values": null
+        },
+        {
+          "name": "dept_id",
+          "type": "integer",
+          "nullable": false,
+          "description": "Official department. Use this, joined to departments.name, to filter by major.",
+          "values": null
+        },
+        {
+          "name": "declared_major",
+          "type": "text",
+          "nullable": true,
+          "description": "Free text typed in by the student; spelling and case vary (for example 'CS' or 'computer science'). Prefer dept_id.",
+          "values": null
+        },
+        {
+          "name": "enroll_year",
+          "type": "integer",
+          "nullable": false,
+          "description": "Year the student started.",
+          "values": null
+        },
+        {
+          "name": "advisor_id",
+          "type": "integer",
+          "nullable": true,
+          "description": "The student's faculty advisor (an instructor).",
+          "values": null
+        }
+      ],
+      "sample_rows": [
+        {
+          "student_id": 1,
+          "name": "Sabrina Briggs",
+          "email": "sabrina.briggs1@student.university.edu",
+          "dept_id": 5,
+          "declared_major": "Biology",
+          "enroll_year": 2025,
+          "advisor_id": 294
+        },
+        {
+          "student_id": 2,
+          "name": "Julie Elliott",
+          "email": "julie.elliott2@student.university.edu",
+          "dept_id": 2,
+          "declared_major": " Mathematics",
+          "enroll_year": 2022,
+          "advisor_id": 35
+        },
+        {
+          "student_id": 3,
+          "name": "Donald Brown",
+          "email": "donald.brown3@student.university.edu",
+          "dept_id": 3,
+          "declared_major": "Physics",
+          "enroll_year": 2025,
+          "advisor_id": 243
+        }
+      ]
+    },
+    "terms": {
+      "description": "Academic terms (Spring or Fall). The latest term is the one in progress.",
+      "row_count": 8,
+      "primary_key": [
+        "term_id"
+      ],
+      "foreign_keys": [],
+      "columns": [
+        {
+          "name": "term_id",
+          "type": "integer",
+          "nullable": false,
+          "description": "",
+          "values": null
+        },
+        {
+          "name": "name",
+          "type": "text",
+          "nullable": false,
+          "description": "Term label such as 'Fall 2026'.",
+          "values": [
+            "Fall 2023",
+            "Fall 2024",
+            "Spring 2025",
+            "Fall 2026",
+            "Fall 2025",
+            "Spring 2024",
+            "Spring 2023",
+            "Spring 2026"
+          ]
+        },
+        {
+          "name": "season",
+          "type": "text",
+          "nullable": false,
+          "description": "Spring or Fall.",
+          "values": [
+            "Spring",
+            "Fall"
+          ]
+        },
+        {
+          "name": "year",
+          "type": "integer",
+          "nullable": false,
+          "description": "",
+          "values": null
+        },
+        {
+          "name": "start_date",
+          "type": "date",
+          "nullable": false,
+          "description": "",
+          "values": null
+        },
+        {
+          "name": "end_date",
+          "type": "date",
+          "nullable": false,
+          "description": "",
+          "values": null
+        }
+      ],
+      "sample_rows": [
+        {
+          "term_id": 1,
+          "name": "Spring 2023",
+          "season": "Spring",
+          "year": 2023,
+          "start_date": "2023-01-16",
+          "end_date": "2023-05-12"
+        },
+        {
+          "term_id": 2,
+          "name": "Fall 2023",
+          "season": "Fall",
+          "year": 2023,
+          "start_date": "2023-08-28",
+          "end_date": "2023-12-15"
+        },
+        {
+          "term_id": 3,
+          "name": "Spring 2024",
+          "season": "Spring",
+          "year": 2024,
+          "start_date": "2024-01-16",
+          "end_date": "2024-05-12"
+        }
+      ]
+    },
+    "time_slots": {
+      "description": "Meeting time patterns (days and clock times).",
+      "row_count": 9,
+      "primary_key": [
+        "time_slot_id"
+      ],
+      "foreign_keys": [],
+      "columns": [
+        {
+          "name": "time_slot_id",
+          "type": "integer",
+          "nullable": false,
+          "description": "",
+          "values": null
+        },
+        {
+          "name": "days",
+          "type": "text",
+          "nullable": false,
+          "description": "M=Monday, T=Tuesday, W=Wednesday, R=Thursday, F=Friday (for example MWF or TR).",
+          "values": [
+            "TR",
+            "MWF",
+            "W"
+          ]
+        },
+        {
+          "name": "start_time",
+          "type": "time",
+          "nullable": false,
+          "description": "",
+          "values": null
+        },
+        {
+          "name": "end_time",
+          "type": "time",
+          "nullable": false,
+          "description": "",
+          "values": null
+        }
+      ],
+      "sample_rows": [
+        {
+          "time_slot_id": 1,
+          "days": "MWF",
+          "start_time": "09:00:00",
+          "end_time": "09:50:00"
+        },
+        {
+          "time_slot_id": 2,
+          "days": "MWF",
+          "start_time": "10:00:00",
+          "end_time": "10:50:00"
+        },
+        {
+          "time_slot_id": 3,
+          "days": "MWF",
+          "start_time": "11:00:00",
+          "end_time": "11:50:00"
+        }
+      ]
+    }
+  }
+}

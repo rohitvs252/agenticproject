@@ -1,0 +1,11 @@
+google-genai
+fastapi
+uvicorn[standard]
+pydantic
+pytest
+psycopg[binary]
+sqlglot
+faker
+sqlalchemy
+python-dotenv
+# plus whatever you already use: sqlalchemy, python-dotenv, faker
