@@ -1,4 +1,3 @@
-"""Central settings. Everything tunable lives here or in .env."""
 import os
 from pathlib import Path
 

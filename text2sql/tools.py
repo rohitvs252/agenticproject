@@ -1,9 +1,4 @@
-"""Tools the agent can call.
 
-The ADAPTERS block is the ONLY place that touches your existing modules
-(schema.py, guard.py, db.py). If their function names differ from what is
-assumed here, edit those three functions and nothing else.
-"""
 import logging
 import time
 
@@ -11,8 +6,6 @@ from . import config, db, guard, schema
 
 log = logging.getLogger("text2sql.tools")
 
-# Rows shown to the model per query. The full (row-limited) result is still
-# returned to the caller for display; this just protects the context window.
 MODEL_ROW_CAP = 40
 MAX_SQL_ERRORS = getattr(config, "MAX_RETRIES", 3)
 

@@ -1,4 +1,3 @@
-"""FastAPI app. Run:  uvicorn text2sql.api:app --reload"""
 import uuid
 from pathlib import Path
 
@@ -11,9 +10,7 @@ from . import agent
 app = FastAPI(title="University Intelligence Agent")
 
 STATIC = Path(__file__).resolve().parent.parent / "static"
-
-# In-memory store: fine for v1. Swap for a Postgres table when you want persistence.
-# Each conversation keeps plain-text turns only, so follow-ups stay cheap.
+# in memory cache for the lifetime of the process; not persisted across restarts
 CONVERSATIONS: dict[str, dict] = {}
 
 

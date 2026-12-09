@@ -1,14 +1,3 @@
-"""Gemini wrapper (google-genai SDK). The rest of the app only sees the neutral
-types below, so swapping providers again means rewriting this file only.
-
-Env: GEMINI_API_KEY (or GOOGLE_API_KEY). Model: config.LLM_MODEL, which defaults
-to gemini-3.5-flash-lite and can be overridden with LLM_MODEL.
-
-Neutral message format used by agent.py:
-  {"role": "user", "content": str}
-  {"role": "assistant", "content": str, "tool_calls": [ToolCall], "raw": <provider object>}
-  {"role": "tool", "results": [{"id", "name", "content": dict}]}
-"""
 import logging
 import os
 import time
@@ -21,7 +10,7 @@ from google.genai import errors, types
 
 from . import config
 
-try:  # make sure .env is loaded even if config.py doesn't do it
+try:
     from dotenv import load_dotenv
     load_dotenv()
 except ImportError:
@@ -41,7 +30,7 @@ class ToolCall:
 class LLMResponse:
     text: str
     tool_calls: list = field(default_factory=list)
-    raw: Any = None  # provider-native assistant message, replayed verbatim next turn
+    raw: Any = None
 
 
 _client = None
@@ -76,7 +65,7 @@ def client() -> genai.Client:
         _client = genai.Client(
             api_key=_api_key(),
             http_options=types.HttpOptions(
-                timeout=REQUEST_TIMEOUT_S * 1000,  # milliseconds
+                timeout=REQUEST_TIMEOUT_S * 1000,
                 retry_options=types.HttpRetryOptions(attempts=1),  # we handle retries below
             ),
         )
@@ -91,8 +80,7 @@ def _to_contents(messages: list) -> list:
             out.append(types.Content(role="user", parts=[types.Part(text=m["content"])]))
         elif role == "assistant":
             if m.get("raw") is not None:
-                # Replay Gemini's own message untouched: it carries thought
-                # signatures that 2.5 models need during tool calling.
+                
                 out.append(m["raw"])
                 continue
             parts = []
